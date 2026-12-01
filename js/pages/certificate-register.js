@@ -22,7 +22,7 @@ import { pageUrl } from '../utils/paths.js';
 
 const auth = await requireAuth();
 if (!auth) throw new Error('stop');
-await initLayout({ active: 'certificate', title: 'Đăng ký chứng nhận' });
+await initLayout({ active: 'certificate', title: 'Đăng ký đánh giá tay nghề' });
 const { user, profile } = auth;
 
 // ----- Điền sẵn từ hồ sơ -----
@@ -81,8 +81,11 @@ $('#reg-form').addEventListener('submit', async (e) => {
 
 // ----- Danh sách đăng ký của tôi -----
 async function loadMine() {
-  const list = (await myRegistrations(user.uid).catch(() => [])).sort((a, b) => b.createdAt - a.createdAt);
-  $('#mine').innerHTML = list.length ? `<h2>Đăng ký của tôi</h2><div class="table-wrap"><table class="table"><thead><tr><th>Mã đăng ký</th><th>Nghề</th><th>Nơi thi</th><th>Gửi lúc</th><th>Trạng thái</th></tr></thead><tbody>
-    ${list.map((r) => `<tr><td><strong>${esc(r.code)}</strong></td><td>${esc(r.craft)}</td><td>${esc(r.location)}</td><td>${formatDateTime(r.createdAt)}</td><td><span class="badge badge-gold">${REG_STATUS[r.status]}</span>${r.rejectReason ? `<br><span class="small">${esc(r.rejectReason)}</span>` : ''}</td></tr>`).join('')}</tbody></table></div>` : '';
+  let records;
+  try { records = await myRegistrations(user.uid); }
+  catch { $('#mine').innerHTML = '<p role="alert">Chưa tải được danh sách đăng ký.</p><button class="btn btn-ghost" id="retry-history">Thử lại</button>'; $('#retry-history').onclick = loadMine; return; }
+  const list = records.sort((a, b) => b.createdAt - a.createdAt);
+  $('#mine').innerHTML = list.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>Mã đăng ký</th><th>Nghề</th><th>Nơi thi</th><th>Gửi lúc</th><th>Trạng thái</th></tr></thead><tbody>
+    ${list.map((r) => `<tr><td><strong>${esc(r.code)}</strong></td><td>${esc(r.craft)}</td><td>${esc(r.location)}</td><td>${formatDateTime(r.createdAt)}</td><td><span class="badge badge-gold">${esc(r.certificateCode && r.kind !== 'skill' ? 'Đã cấp chứng nhận nội bộ' : REG_STATUS[r.status] || r.status)}</span>${r.certificateCode ? `<br><a href="${pageUrl('certificate-lookup', { code: r.certificateCode })}">${esc(r.certificateCode)}</a>` : ''}${r.rejectReason ? `<br><span class="small">${esc(r.rejectReason)}</span>` : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Chưa có đăng ký.</p>';
 }
 await loadMine();

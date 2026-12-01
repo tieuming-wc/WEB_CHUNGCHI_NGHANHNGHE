@@ -11,8 +11,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Đăng ký chứng nhận – Bàn Tay Vang</title>
-  <meta name="description" content="Đăng ký đánh giá và cấp chứng nhận tay nghề nội bộ.">
+  <title>Đăng ký đánh giá – Bàn Tay Vang</title>
+  <meta name="description" content="Gửi hồ sơ đăng ký đánh giá tay nghề, chọn nơi thi và theo dõi kết quả.">
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
   <!-- Phông chữ: Be Vietnam Pro (nội dung) + Lora (tiêu đề) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,8 +35,8 @@
   <main id="main">
 
     <div class="container narrow">
-      <h1 class="page-title">Đăng ký chứng nhận tay nghề</h1>
-      <div class="alert alert-info">Đây là <strong>chứng nhận nội bộ của nền tảng</strong>, không phải chứng chỉ kỹ năng nghề quốc gia. Sau khi đăng ký và nộp lệ phí, bạn sẽ được xếp lịch đánh giá tại địa điểm đã chọn.</div>
+      <h1 class="page-title">Đăng ký đánh giá tay nghề</h1>
+      <div class="alert alert-info">Sau khi xác nhận lệ phí, quản trị viên sẽ xếp lịch đánh giá. Quyền chuyên gia mở sau khi đơn vị cấp xác nhận kết quả và chứng chỉ được đối chiếu. <a href="skill-certificate.html">Xem hồ sơ chứng chỉ</a>.</div>
       <div id="form-wrap">
         <form id="reg-form" class="card" novalidate>
           <div class="alert alert-error form-alert" hidden role="alert"></div>
@@ -70,15 +70,16 @@
           <div class="field"><label class="check"><input type="checkbox" id="terms"> <span>Tôi xác nhận thông tin đúng sự thật và đồng ý các điều khoản đánh giá.</span></label><p class="field-error" role="alert"></p></div>
           <button id="submit-btn" class="btn btn-primary btn-lg" type="submit">Gửi đăng ký</button>
         </form>
-        <section class="card"><h2>Đăng ký của tôi</h2><div id="mine"></div></section>
+        
       </div>
       <div id="success" class="card center" hidden>
         <div class="big">✅</div><h2>Đã tiếp nhận đăng ký</h2>
         <p>Mã đăng ký của bạn: <strong id="success-code"></strong></p>
         <p>Địa điểm thi: <strong id="success-loc"></strong></p>
         <p class="muted">Quản trị viên sẽ xác nhận lệ phí và thông báo lịch đánh giá. Theo dõi tại mục "Đăng ký của tôi".</p>
-        <a class="btn btn-primary" href="certificate-lookup.html">Tra cứu chứng nhận</a>
+        <a class="btn btn-primary" href="skill-certificate.html">Xem hồ sơ chứng chỉ</a>
       </div>
+      <section class="card"><h2>Đăng ký của tôi</h2><div id="mine"></div></section>
     </div>
 
   </main>
