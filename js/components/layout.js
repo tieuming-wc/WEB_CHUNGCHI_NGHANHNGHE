@@ -68,12 +68,17 @@ function mainNav(active, session) {
     ['home', 'Trang chủ', homeUrl()],
     ['shop', 'Mua hàng', pageUrl('shop')],
     ['auction', 'Đấu giá <span class="badge badge-gold">Sắp ra mắt</span>', pageUrl('auction')],
-    ['certificate', 'Chứng chỉ', pageUrl('certificate-register')],
+    ['completion', 'Chứng nhận', pageUrl('course-certificate')],
+    ['certificate', 'Chứng chỉ', pageUrl('skill-certificate')],
     ['courses', 'Học nghề', pageUrl('courses')],
     ['about', 'Về chúng tôi', pageUrl('about')]
   ];
   if (role === 'seller') items.splice(2, 0, ['seller', 'Kênh người bán', pageUrl('seller-products')]);
-  else if (!role) items.splice(2, 0, ['seller', 'Bán hàng', pageUrl('seller-products')]);
+  else if (!role || role === 'buyer') items.splice(2, 0, ['seller', 'Bán hàng', pageUrl('seller-products')]);
+  // [BTV-ADMIN] V5.2: Chỉ tài khoản admin thấy nút "Trang quản trị" ngay trên menu website.
+  // Đây là một trang nội bộ thuộc CÙNG website, không phải website admin riêng.
+  // Người mua và người bán không được hiển thị liên kết này.
+  if (role === 'admin') items.push(['admin', '🛡 Trang quản trị', pageUrl('admin')]);
   return `<nav class="main-nav" aria-label="Điều hướng chính"><div class="container"><ul>
     ${items.map(([key, label, href]) => `<li><a href="${href}" class="${key === active ? 'active' : ''}" ${key === active ? 'aria-current="page"' : ''}>${label}</a></li>`).join('')}
   </ul></div></nav>`;
@@ -114,8 +119,8 @@ function footerHtml() {
       </div>
       <div>
         <p class="footer-title">Khám phá</p>
-        <ul><li><a href="${pageUrl('shop')}">Mua hàng</a></li><li><a href="${pageUrl('certificate-register')}">Đăng ký chứng nhận</a></li>
-        <li><a href="${pageUrl('certificate-lookup')}">Tra cứu chứng nhận</a></li><li><a href="${pageUrl('courses')}">Học nghề</a></li><li><a href="${pageUrl('about')}">Về chúng tôi</a></li></ul>
+        <ul><li><a href="${pageUrl('shop')}">Mua hàng</a></li><li><a href="${pageUrl('course-certificate')}">Chứng nhận khóa học</a></li><li><a href="${pageUrl('skill-certificate')}">Chứng chỉ tay nghề</a></li>
+        <li><a href="${pageUrl('certificate-lookup')}">Tra cứu mã tay nghề</a></li><li><a href="${pageUrl('courses')}">Học nghề</a></li><li><a href="${pageUrl('about')}">Về chúng tôi</a></li></ul>
       </div>
       <div>
         <p class="footer-title">Hỗ trợ &amp; chính sách</p>
@@ -124,7 +129,6 @@ function footerHtml() {
       </div>
     </div>
     <div class="container footer-note">
-      <p>Huy hiệu và chứng nhận trên website là <strong>chứng nhận nội bộ của nền tảng</strong>, không phải chứng chỉ kỹ năng nghề quốc gia do Nhà nước cấp.</p>
       <p>© ${new Date().getFullYear()} ${esc(APP.NAME)}. Dự án khởi nghiệp sinh viên.</p>
     </div>
   </footer>`;
@@ -135,7 +139,8 @@ function sellerMenuHtml(active) {
   const items = [
     ['products', 'Sản phẩm của tôi', 'seller-products'], ['new', 'Đăng sản phẩm', 'seller-product-form'],
     ['orders', 'Đơn hàng', 'seller-orders'], ['returns', 'Trả hàng/Hoàn tiền', 'seller-returns'],
-    ['shop', 'Thông tin gian hàng', 'seller-shop'], ['auction', 'Đấu giá <span class="badge badge-gold">Sắp ra mắt</span>', 'auction']
+    ['shop', 'Thông tin gian hàng', 'seller-shop'], ['completion', 'Chứng nhận khóa học', 'course-certificate'],
+    ['certificate', 'Chứng chỉ tay nghề', 'skill-certificate'], ['auction', 'Đấu giá <span class="badge badge-gold">Sắp ra mắt</span>', 'auction']
   ];
   return `<nav aria-label="Menu người bán"><ul>${items.map(([k, label, page]) =>
     `<li><a href="${pageUrl(page)}" class="${k === active ? 'active' : ''}" ${k === active ? 'aria-current="page"' : ''}>${label}</a></li>`).join('')}</ul></nav>`;
